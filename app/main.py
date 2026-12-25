@@ -15,7 +15,7 @@ def root():
     return {
         "message": "Welcome to My World Greeny!",
         "phase": "3 - advanced",
-        "status": "running",
+        "status": "stopped",
     }
 
 
