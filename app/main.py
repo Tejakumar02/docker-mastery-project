@@ -13,7 +13,7 @@ app = FastAPI(
 def root():
     """Root endpoint - simple welcome message."""
     return {
-        "message": "Welcome to the Docker Mastery Demo API",
+        "message": "Welcome to My World Greeny!",
         "phase": "3 - advanced",
         "status": "running",
     }
