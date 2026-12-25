@@ -1,4 +1,4 @@
-name: Phase 3 - CI/CD (build and push to Docker Hub & ECR)
+name: Phase 3 - CI/CD (build and push to Docker Hub)
  
 on:
   push:
@@ -6,8 +6,6 @@ on:
  
 env:
   IMAGE_NAME: docker-mastery-demo
-  AWS_REGION: us-east-1
-  ECR_REPOSITORY: docker-mastery-demo
  
 jobs:
   # ---------------------------------------------------------
@@ -33,7 +31,7 @@ jobs:
         run: pytest test_main.py -v
  
   # ---------------------------------------------------------
-  # 2. Build the image, then push it to Docker Hub and ECR
+  # 2. Build the image, then push it to Docker Hub
   # ---------------------------------------------------------
   build-and-push:
     name: Build & Push
@@ -57,21 +55,3 @@ jobs:
           DH_REPO="${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}"
           docker tag ${{ env.IMAGE_NAME }}:latest "$DH_REPO:latest"
           docker push "$DH_REPO:latest"
- 
-      # ---- AWS ECR push ----
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
- 
-      - name: Log in to Amazon ECR
-        id: ecr-login
-        uses: aws-actions/amazon-ecr-login@v2
- 
-      - name: Tag & push to Amazon ECR
-        run: |
-          ECR_REPO="${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}"
-          docker tag ${{ env.IMAGE_NAME }}:latest "$ECR_REPO:latest"
-          docker push "$ECR_REPO:latest"
